@@ -1,0 +1,121 @@
+{%- style -%}
+  .eshvaram-strip-{{ section.id }} {
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+  }
+  .eshvaram-strip-{{ section.id }} .strip-wrap {
+    max-width: 128rem;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .eshvaram-strip-{{ section.id }} .strip {
+    background: #fff;
+    border-radius: 1.6rem;
+    box-shadow: 0 4px 24px rgba(38, 35, 29, 0.06);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.2rem;
+    padding: 2.2rem 2.6rem;
+  }
+  .eshvaram-strip-{{ section.id }} .si {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .eshvaram-strip-{{ section.id }} .si svg {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+    color: rgb(var(--eshvaram-gold));
+    stroke: rgb(var(--eshvaram-gold));
+  }
+  .eshvaram-strip-{{ section.id }} .sit {
+    font: 600 1.25rem/1.35 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-strip-{{ section.id }} .sis {
+    font: 400 1.15rem/1.35 var(--font-body-family);
+    color: rgb(var(--eshvaram-slate));
+  }
+  @media screen and (max-width: 989px) {
+    .eshvaram-strip-{{ section.id }} .strip-wrap {
+      padding: 0 2rem;
+    }
+    .eshvaram-strip-{{ section.id }} .strip {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media screen and (max-width: 599px) {
+    .eshvaram-strip-{{ section.id }} .strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+{%- endstyle -%}
+
+<div class="eshvaram-strip-{{ section.id }}">
+  <div class="strip-wrap">
+    <div class="strip">
+      {%- for block in section.blocks -%}
+        <div class="si" {{ block.shopify_attributes }}>
+          {{ block.settings.icon }}
+          <div>
+            <div class="sit">{{ block.settings.title }}</div>
+            <div class="sis">{{ block.settings.text }}</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Eshvaram trust strip",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "html", "id": "icon", "label": "Icon SVG" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eshvaram trust strip",
+      "blocks": [
+        { "type": "item", "settings": { "title": "Certified", "text": "Authentic products" } },
+        { "type": "item", "settings": { "title": "Transparent", "text": "Sourcing" } },
+        { "type": "item", "settings": { "title": "Secure", "text": "Payments" } },
+        { "type": "item", "settings": { "title": "Educational", "text": "Guidance included" } },
+        { "type": "item", "settings": { "title": "Dedicated", "text": "Support" } },
+        { "type": "item", "settings": { "title": "Packed with", "text": "Respect & care" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

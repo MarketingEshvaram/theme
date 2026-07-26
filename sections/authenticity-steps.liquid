@@ -1,0 +1,220 @@
+{%- style -%}
+  .eshvaram-steps-{{ section.id }} {
+    background: linear-gradient(160deg, rgb(var(--eshvaram-cream)) 0%, #fbf7ee 50%, #e9e2d6 100%);
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+  }
+  .eshvaram-steps-{{ section.id }} .steps-wrap {
+    max-width: 128rem;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .eshvaram-steps-{{ section.id }} .authhd {
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+  .eshvaram-steps-{{ section.id }} .lotusdiv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+    margin-bottom: 1.8rem;
+  }
+  .eshvaram-steps-{{ section.id }} .ldline {
+    width: 6.4rem;
+    height: 1px;
+    background: #ead49e;
+  }
+  .eshvaram-steps-{{ section.id }} .lotusic {
+    color: rgb(var(--eshvaram-gold));
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .eshvaram-steps-{{ section.id }} .authsech {
+    font: 500 3.6rem/1.2 var(--font-heading-family);
+    letter-spacing: -0.005em;
+    text-align: center;
+    color: #26231d;
+    margin: 0;
+  }
+  .eshvaram-steps-{{ section.id }} .divsm {
+    width: 5.6rem;
+    height: 1px;
+    background: #ead49e;
+    margin: 2rem auto 0;
+  }
+  .eshvaram-steps-{{ section.id }} .steps {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 4.8rem;
+    flex-wrap: wrap;
+  }
+  .eshvaram-steps-{{ section.id }} .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    width: 12.8rem;
+    text-align: center;
+  }
+  .eshvaram-steps-{{ section.id }} .stepring {
+    position: relative;
+    width: 9.6rem;
+    height: 9.6rem;
+    border-radius: 50%;
+    background: #fbf7ee;
+    border: 1px solid #ead49e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .eshvaram-steps-{{ section.id }} .stepicon {
+    width: 6.6rem;
+    height: 6.6rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(225, 194, 119, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b4630;
+  }
+  .eshvaram-steps-{{ section.id }} .stepicon svg {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .eshvaram-steps-{{ section.id }} .stepnum {
+    position: absolute;
+    bottom: -0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: rgb(var(--eshvaram-gold));
+    color: rgb(var(--eshvaram-navy));
+    font: 700 1.1rem/2.6rem var(--font-body-family);
+    text-align: center;
+  }
+  .eshvaram-steps-{{ section.id }} .stepn {
+    font: 400 1.4rem/1.4 var(--font-editorial-family);
+    color: #26231d;
+  }
+  .eshvaram-steps-{{ section.id }} .chev {
+    color: rgb(var(--eshvaram-gold));
+    opacity: 0.7;
+    margin-top: 3.6rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+  }
+  .eshvaram-steps-{{ section.id }} .center {
+    text-align: center;
+    margin-top: 4.4rem;
+  }
+  .eshvaram-steps-{{ section.id }} .authbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: #6b4630;
+    color: rgb(var(--eshvaram-cream));
+    border: 1px solid rgb(var(--eshvaram-gold));
+    border-radius: 999px;
+    padding: 1.5rem 3rem;
+    font: 600 1.5rem var(--font-body-family);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .eshvaram-steps-{{ section.id }} .authbtn:hover {
+    background: #523512;
+  }
+  .eshvaram-steps-{{ section.id }} .authbtn svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  @media screen and (max-width: 989px) {
+    .eshvaram-steps-{{ section.id }} .steps-wrap {
+      padding: 0 2rem;
+    }
+    .eshvaram-steps-{{ section.id }} .chev {
+      display: none;
+    }
+  }
+{%- endstyle -%}
+
+<div class="eshvaram-steps-{{ section.id }}">
+  <div class="steps-wrap">
+    <div class="authhd">
+      <div class="lotusdiv">
+        <span class="ldline"></span>
+        <svg class="lotusic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v14"/><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/><path d="M12 13a4 4 0 0 0-4 4c0 .34.024.673.07 1H12"/><path d="M12 13a4 4 0 0 1 4 4c0 .34-.024.673-.07 1H12"/></svg>
+        <span class="ldline"></span>
+      </div>
+      {%- if section.settings.heading != blank -%}<h2 class="authsech">{{ section.settings.heading }}</h2>{%- endif -%}
+      <div class="divsm"></div>
+    </div>
+
+    <div class="steps">
+      {%- for block in section.blocks -%}
+        <div class="step" {{ block.shopify_attributes }}>
+          <div class="stepring">
+            <div class="stepicon">{{ block.settings.icon }}</div>
+            <span class="stepnum">{{ block.settings.number }}</span>
+          </div>
+          <div class="stepn">{{ block.settings.title }}</div>
+        </div>
+        {%- unless forloop.last -%}
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="center">
+        <a href="{{ section.settings.button_link | default: '#' }}" class="authbtn">
+          {{ section.settings.button_label }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Authenticity steps",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How we ensure authenticity" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Know our process in detail" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Top padding", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Bottom padding", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "html", "id": "icon", "label": "Icon SVG" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Authenticity steps",
+      "blocks": [
+        { "type": "step", "settings": { "number": "01", "title": "Careful Sourcing" } },
+        { "type": "step", "settings": { "number": "02", "title": "Inspection & Selection" } },
+        { "type": "step", "settings": { "number": "03", "title": "Verification & Testing" } },
+        { "type": "step", "settings": { "number": "04", "title": "Certification (Where Applicable)" } },
+        { "type": "step", "settings": { "number": "05", "title": "Energization with Mantra" } },
+        { "type": "step", "settings": { "number": "06", "title": "Protective Packaging" } },
+        { "type": "step", "settings": { "number": "07", "title": "Delivered to You" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

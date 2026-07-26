@@ -1,0 +1,239 @@
+{%- comment -%}resync{%- endcomment -%}
+{%- style -%}
+  .eshvaram-feat-{{ section.id }} {
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+  }
+  .eshvaram-feat-{{ section.id }} .feat-wrap {
+    max-width: 128rem;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .eshvaram-feat-{{ section.id }} .sechd {
+    margin-bottom: 4.4rem;
+  }
+  .eshvaram-feat-{{ section.id }} .sech {
+    font: 500 3.6rem/1.2 var(--font-heading-family);
+    letter-spacing: -0.005em;
+    color: rgb(var(--eshvaram-navy));
+    text-align: center;
+    margin: 0;
+  }
+  .eshvaram-feat-{{ section.id }} .pgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem;
+  }
+  .eshvaram-feat-{{ section.id }} .pcard {
+    background: #fff;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(38, 35, 29, 0.06);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .eshvaram-feat-{{ section.id }} .pimg {
+    position: relative;
+    background: #fbf7ee;
+    height: 19rem;
+  }
+  .eshvaram-feat-{{ section.id }} .pimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .eshvaram-feat-{{ section.id }} .chip {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(5, 28, 54, 0.72);
+    color: rgb(var(--eshvaram-cream));
+    font: 600 1.1rem/1 var(--font-body-family);
+    letter-spacing: 0.02em;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    z-index: 3;
+  }
+  .eshvaram-feat-{{ section.id }} .chip svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .eshvaram-feat-{{ section.id }} .pbody {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+    text-align: left;
+    flex: 1;
+  }
+  .eshvaram-feat-{{ section.id }} .pbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e9e2d6;
+    color: rgb(var(--eshvaram-navy));
+    font: 600 1.05rem/1 var(--font-body-family);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 0.1rem;
+  }
+  .eshvaram-feat-{{ section.id }} .pbadge svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: rgb(var(--eshvaram-gold));
+  }
+  .eshvaram-feat-{{ section.id }} .pname {
+    font: 500 1.8rem/1.25 var(--font-heading-family);
+    margin: 0;
+    color: rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-feat-{{ section.id }} .psub {
+    font: 400 1.25rem/1.4 var(--font-editorial-family);
+    color: rgb(var(--eshvaram-slate));
+    margin: 0;
+  }
+  .eshvaram-feat-{{ section.id }} .prow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: 400 1.2rem var(--font-body-family);
+    color: rgb(var(--eshvaram-slate));
+  }
+  .eshvaram-feat-{{ section.id }} .stars {
+    color: rgb(var(--eshvaram-gold));
+    letter-spacing: 2px;
+  }
+  .eshvaram-feat-{{ section.id }} .pricewrap {
+    margin: 0.4rem 0 0.8rem;
+  }
+  .eshvaram-feat-{{ section.id }} .price {
+    font: 600 2rem/1.15 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-feat-{{ section.id }} .pricenote {
+    font: 400 1.15rem var(--font-body-family);
+    color: #8c8474;
+  }
+  .eshvaram-feat-{{ section.id }} .pviewbtn {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    background: rgb(var(--eshvaram-navy));
+    color: rgb(var(--eshvaram-cream));
+    border: none;
+    border-radius: 999px;
+    padding: 1.1rem;
+    font: 600 1.3rem var(--font-body-family);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .eshvaram-feat-{{ section.id }} .pcard:hover .pviewbtn {
+    background: rgb(var(--eshvaram-gold));
+    color: rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-feat-{{ section.id }} .pviewbtn .svg-wrapper {
+    width: 1.9rem;
+    height: 1.9rem;
+    fill: currentColor;
+  }
+  .eshvaram-feat-{{ section.id }} .center {
+    text-align: center;
+    margin-top: 4.4rem;
+  }
+  .eshvaram-feat-{{ section.id }} .viewallbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 4.4rem;
+    padding: 0 2.4rem;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--eshvaram-navy));
+    color: rgb(var(--eshvaram-navy));
+    font: 600 1.4rem var(--font-body-family);
+    text-decoration: none;
+  }
+  @media screen and (max-width: 1080px) {
+    .eshvaram-feat-{{ section.id }} .feat-wrap {
+      padding: 0 2rem;
+    }
+    .eshvaram-feat-{{ section.id }} .pgrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+{%- endstyle -%}
+
+<div class="eshvaram-feat-{{ section.id }}">
+  <div class="feat-wrap">
+    <div class="sechd">
+      {%- if section.settings.title != blank -%}<h2 class="sech">{{ section.settings.title }}</h2>{%- endif -%}
+    </div>
+    <div class="pgrid">
+      {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        <a href="{{ product.url }}" class="pcard">
+          <div class="pimg">
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              Certified
+            </span>
+            {%- if product.featured_image != blank -%}
+              {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 1080px) 33vw, 50vw' }}
+            {%- endif -%}
+          </div>
+          <div class="pbody">
+            {%- if product.tags contains 'Best Seller' -%}
+              <span class="pbadge">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.563.563 0 0 0-.586 0L6.982 20.94a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.563.563 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345z"/></svg>
+                Best Seller
+              </span>
+            {%- endif -%}
+            <h3 class="pname">{{ product.title }}</h3>
+            {%- if product.description != blank -%}<p class="psub">{{ product.description | strip_html | truncate: 40 }}</p>{%- endif -%}
+            <div class="prow">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+            </div>
+            <div class="pricewrap">
+              <div class="price">{{ product.price | money }}</div>
+              <div class="pricenote">Inclusive of all taxes</div>
+            </div>
+          </div>
+          <div class="pbody" style="padding-top:0">
+            <span class="pviewbtn">
+              <span class="svg-wrapper">{{- 'icon-cart-empty.svg' | inline_asset_content -}}</span>
+              View Details
+            </span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.show_view_all -%}
+      <div class="center">
+        <a href="{{ section.settings.collection.url }}" class="viewallbtn">View all</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Featured sacred instruments" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Products to show", "default": 6 },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' button", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Top padding", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Bottom padding", "default": 48 }
+  ],
+  "presets": [
+    { "name": "Featured products" }
+  ]
+}
+{% endschema %}

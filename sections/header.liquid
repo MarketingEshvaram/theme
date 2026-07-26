@@ -74,6 +74,299 @@
       padding-top: 0.5rem;
     }
   }
+
+  .nlinks {
+    display: flex;
+    gap: 2.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nlinks .nl {
+    font: 500 1.5rem/1.5 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .nlinks .nl:hover {
+    color: #7a5e1b;
+  }
+  .nlinks .navitem {
+    position: relative;
+    padding: 0.8rem 0;
+  }
+  .nlinks .navchev {
+    transition: transform 0.25s ease;
+  }
+  .nlinks .navitem:hover .navchev {
+    transform: rotate(180deg);
+  }
+  .nlinks .navitem:hover .nl,
+  .nlinks .navitem:focus-within .nl {
+    color: #7a5e1b;
+    outline: 1px solid rgb(var(--eshvaram-gold));
+    outline-offset: 0.6rem;
+    border-radius: 0.6rem;
+  }
+  .nlinks .navdrop {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    transform: translateY(10px);
+    background: #fff;
+    border-radius: 1.4rem;
+    box-shadow: 0 20px 40px rgba(38, 35, 29, 0.16);
+    padding: 1.6rem 2rem;
+    min-width: 24rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 60;
+  }
+  .nlinks .navitem:hover .navdrop,
+  .nlinks .navitem:focus-within .navdrop {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .nlinks .navchild {
+    position: relative;
+    font: 400 1.6rem/1.4 var(--font-editorial-family);
+    color: rgb(var(--eshvaram-navy));
+    text-decoration: none;
+    padding: 0;
+    width: max-content;
+  }
+  .nlinks .navchild::after {
+    content: '';
+    position: absolute;
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 0.5rem;
+    height: 1px;
+    background: rgb(var(--eshvaram-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nlinks .navchild:hover {
+    color: #7a5e1b;
+  }
+  .nlinks .navchild:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header__icons {
+    gap: 0.4rem;
+  }
+  .header__icons .header__icon,
+  .header__icons summary.header__icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(var(--eshvaram-navy));
+    transition: background 0.2s ease;
+  }
+  .header__icons .header__icon:hover,
+  .header__icons summary.header__icon:hover {
+    background: #e9e2d6;
+  }
+  .header__icons .header__icon svg,
+  .header__icons .header__icon .icon,
+  .hicitem .ibtn svg,
+  .hicitem .ibtn .icon {
+    fill: currentColor;
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .header__icons .header__icon--cart .svg-wrapper svg {
+    transform: scale(1.45);
+  }
+  .header__icons .cart-count-bubble {
+    width: 0.9rem;
+    height: 0.9rem;
+    min-width: 0;
+    top: 0.4rem;
+    right: 0.4rem;
+    background: #e2483d;
+    color: transparent;
+    border: none;
+    padding: 0;
+  }
+  .header__icons .cart-count-bubble span {
+    display: none;
+  }
+
+  .hicitem {
+    position: relative;
+  }
+  .hicitem button.ibtn {
+    border: none;
+    outline: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+  .hicitem .ibtn {
+    position: relative;
+  }
+  .hicitem .cartn[hidden] {
+    display: none;
+  }
+  .hicitem .cartn {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    background: rgb(var(--eshvaram-gold));
+    color: rgb(var(--eshvaram-navy));
+    font: 600 1rem/1 var(--font-body-family);
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hicitem .minidrop {
+    position: absolute;
+    top: calc(100% + 1.2rem);
+    right: 0;
+    background: #fff;
+    border: 1px solid rgba(225, 194, 119, 0.4);
+    border-radius: 1rem;
+    box-shadow: 0 14px 32px rgba(38, 35, 29, 0.14);
+    padding: 1.4rem;
+    min-width: 22rem;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .hicitem .minidrop[hidden] {
+    display: none;
+  }
+  .hicitem .minidrop--hover {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    display: flex;
+  }
+  .hicitem:hover .minidrop--hover,
+  .hicitem:focus-within .minidrop--hover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .hicitem .minititle {
+    font: 600 1.3rem/1.4 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  .hicitem .minilink {
+    font: 500 1.35rem/1.4 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+    text-decoration: none;
+    padding: 0.5rem 0;
+    position: relative;
+    width: max-content;
+  }
+  .hicitem .minilink:hover {
+    color: #7a5e1b;
+  }
+  .hicitem .searchdrop {
+    position: absolute;
+    top: calc(100% + 1.2rem);
+    right: -7rem;
+    background: #fff;
+    border: 1px solid rgba(225, 194, 119, 0.4);
+    border-radius: 1rem;
+    box-shadow: 0 14px 32px rgba(38, 35, 29, 0.14);
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 28rem;
+    z-index: 70;
+  }
+  .hicitem .searchdrop[hidden] {
+    display: none;
+  }
+  .hicitem .searchdrop svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+    color: rgb(var(--eshvaram-gold));
+    fill: currentColor;
+  }
+  .hicitem .searchinput {
+    border: none;
+    outline: none;
+    font: 400 1.4rem var(--font-body-family);
+    flex: 1;
+    background: transparent;
+    color: rgb(var(--eshvaram-navy));
+  }
+
+  cart-drawer .drawer__inner {
+    background: rgb(var(--eshvaram-cream));
+    color: rgb(var(--eshvaram-navy));
+  }
+  cart-drawer .drawer__header {
+    padding: 2.2rem 2.4rem;
+    border-bottom: 1px solid rgba(225, 194, 119, 0.4);
+  }
+  cart-drawer .drawer__heading {
+    font: 500 2rem/1.3 var(--font-heading-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  cart-drawer .drawer__close {
+    border-radius: 50%;
+  }
+  cart-drawer .drawer__close:hover {
+    background: #e9e2d6;
+  }
+  cart-drawer .cart-item__name {
+    font: 600 1.45rem/1.35 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  cart-drawer .quantity__button,
+  cart-drawer quantity-input {
+    border-radius: 999px;
+  }
+  cart-drawer .drawer__footer {
+    border-top: 1px solid rgba(225, 194, 119, 0.4);
+    background: rgb(var(--eshvaram-cream));
+  }
+  cart-drawer .totals__total {
+    font: 600 1.5rem/1.4 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  cart-drawer .totals__total-value {
+    font: 600 1.5rem/1.4 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  cart-drawer .cart__checkout-button {
+    border-radius: 999px;
+    background: rgb(var(--eshvaram-navy));
+    color: rgb(var(--eshvaram-cream));
+    border-color: rgb(var(--eshvaram-navy));
+  }
+  cart-drawer .cart__checkout-button:hover {
+    background: rgb(var(--eshvaram-gold));
+    color: rgb(var(--eshvaram-navy));
+    border-color: rgb(var(--eshvaram-gold));
+  }
 </style>
 
 {%- style -%}
@@ -172,7 +465,9 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <div class="header__heading-logo-wrapper eshvaram-logo-fallback">
+            {{- 'eshvaram-logo.svg' | inline_asset_content -}}
+          </div>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -180,15 +475,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    {%- liquid
-      if section.settings.menu != blank
-        if section.settings.menu_type_desktop == 'dropdown'
-          render 'header-dropdown-menu'
-        elsif section.settings.menu_type_desktop != 'drawer'
-          render 'header-mega-menu'
-        endif
-      endif
-    %}
+    {%- render 'header-nav-eshvaram' -%}
 
     {%- if section.settings.logo_position == 'middle-center' -%}
       {%- if request.page_type == 'index' -%}
@@ -215,7 +502,9 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <div class="header__heading-logo-wrapper eshvaram-logo-fallback">
+            {{- 'eshvaram-logo.svg' | inline_asset_content -}}
+          </div>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -247,35 +536,55 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {% render 'header-search-eshvaram' %}
+
+      <eshvaram-wishlist class="hicitem">
+        <button type="button" class="header__icon ibtn" aria-label="Wishlist" aria-haspopup="true">
+          {{- 'icon-heart.svg' | inline_asset_content -}}
+          <span class="cartn" hidden>0</span>
+        </button>
+        <div class="minidrop" hidden>
+          <div class="minititle">Your wishlist is empty</div>
+          <a class="minilink" href="{{ routes.all_products_collection_url }}">Browse products</a>
+        </div>
+      </eshvaram-wishlist>
 
       {%- if shop.customer_accounts_enabled -%}
-        <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
-          rel="nofollow"
-        >
-          {%- if section.settings.enable_customer_avatar -%}
-            <account-icon>
-              {%- if customer and customer.has_avatar? -%}
-                {{ customer | avatar }}
-              {%- else -%}
-                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-              {%- endif -%}
-            </account-icon>
-          {%- else -%}
-            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          {%- endif -%}
-          <span class="visually-hidden">
-            {%- liquid
-              if customer
-                echo 'customer.account_fallback' | t
-              else
-                echo 'customer.log_in' | t
-              endif
-            -%}
-          </span>
-        </a>
+        <div class="hicitem">
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="header__icon header__icon--account ibtn link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
+            rel="nofollow"
+          >
+            {%- if section.settings.enable_customer_avatar -%}
+              <account-icon>
+                {%- if customer and customer.has_avatar? -%}
+                  {{ customer | avatar }}
+                {%- else -%}
+                  <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+                {%- endif -%}
+              </account-icon>
+            {%- else -%}
+              <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+            {%- endif -%}
+            <span class="visually-hidden">
+              {%- liquid
+                if customer
+                  echo 'customer.account_fallback' | t
+                else
+                  echo 'customer.log_in' | t
+                endif
+              -%}
+            </span>
+          </a>
+          {%- unless customer -%}
+            <div class="minidrop minidrop--hover">
+              <a class="minilink" href="{{ routes.account_login_url }}">Sign in</a>
+              <a class="minilink" href="{{ routes.account_register_url }}">Register</a>
+              <a class="minilink" href="{{ routes.account_url | default: '/account' }}">Track my order</a>
+            </div>
+          {%- endunless -%}
+        </div>
       {%- endif -%}
 
       {%- for block in section.blocks -%}
@@ -311,6 +620,34 @@
     desktop_menu_type: section.settings.menu_type_desktop
   -%}
 {%- endif -%}
+
+<script>
+  {%- comment -%}ponytail: no wishlist app installed; localStorage-backed count + dropdown only. Add per-product heart buttons separately if needed.{%- endcomment -%}
+  customElements.define('eshvaram-wishlist', class extends HTMLElement {
+    connectedCallback() {
+      this.button = this.querySelector('button');
+      this.badge = this.querySelector('.cartn');
+      this.drop = this.querySelector('.minidrop');
+      this.render();
+      this.button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.drop.hidden = !this.drop.hidden;
+      });
+      document.addEventListener('click', () => {
+        this.drop.hidden = true;
+      });
+      this.drop.addEventListener('click', (e) => e.stopPropagation());
+    }
+    render() {
+      let count = 0;
+      try {
+        count = (JSON.parse(localStorage.getItem('eshvaram_wishlist') || '[]') || []).length;
+      } catch (e) {}
+      this.badge.hidden = count === 0;
+      this.badge.textContent = count;
+    }
+  });
+</script>
 
 {% javascript %}
   class StickyHeader extends HTMLElement {

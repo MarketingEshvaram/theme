@@ -1,0 +1,193 @@
+/* Eshvaram brand type scale + shared motif utilities. Colors/fonts are set as
+   CSS custom properties in layout/theme.liquid; this file only lays out how
+   they're used across sections so no section repeats the same numbers. */
+
+h1 {
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+h2 {
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+  font-size: 2.8rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+h3 {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.3;
+}
+
+h4 {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+  font-size: 1.8rem;
+  line-height: 1.35;
+}
+
+@media screen and (min-width: 750px) {
+  h1 {
+    font-size: 4.8rem;
+  }
+  h2 {
+    font-size: 3.6rem;
+  }
+  h3 {
+    font-size: 2.8rem;
+  }
+  h4 {
+    font-size: 2.1rem;
+  }
+}
+
+.eshvaram-display {
+  font-family: var(--font-heading-family);
+  font-weight: 300;
+  font-size: 4rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.eshvaram-body-lg {
+  font-family: var(--font-editorial-family);
+  font-weight: 400;
+  font-size: 1.8rem;
+  line-height: 1.6;
+}
+
+.eshvaram-body {
+  font-family: var(--font-editorial-family);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.65;
+}
+
+.eshvaram-ui {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.eshvaram-caption {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.eshvaram-overline {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eshvaram-price {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+@media screen and (min-width: 750px) {
+  .eshvaram-display {
+    font-size: 6.4rem;
+  }
+  .eshvaram-body-lg {
+    font-size: 2rem;
+  }
+  .eshvaram-overline {
+    font-size: 1.2rem;
+  }
+  .eshvaram-price {
+    font-size: 2.4rem;
+  }
+}
+
+/* Local-dev logo fallback (shown until a logo is uploaded via Theme Editor). */
+.eshvaram-logo-fallback svg {
+  height: 3.2rem;
+  width: auto;
+  display: block;
+}
+
+/* Theme editor's corner-radius slider caps at 40px; force true pill regardless. */
+.button,
+.shopify-payment-button__button {
+  border-radius: 999px !important;
+}
+
+/* Cards on a white section background use a hairline border instead of a
+   shadow (the shadow is reserved for cards sitting on cream). */
+.eshvaram-card--bordered {
+  box-shadow: none !important;
+  border: 1px solid rgb(var(--eshvaram-linen)) !important;
+}
+
+/* 1px hairline gold divider, per component rules: 64px centered or full-width. */
+.eshvaram-divider {
+  border: none;
+  border-top: 1px solid rgba(var(--eshvaram-gold), 0.4);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.eshvaram-divider--short {
+  width: 6.4rem;
+}
+
+/* "The Aura" — soft radial gold glow behind a hero subject. */
+.eshvaram-aura {
+  position: relative;
+}
+
+.eshvaram-aura::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--eshvaram-gold), 0.35), rgba(var(--eshvaram-gold), 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.eshvaram-aura > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Trust row overlaps the hero image's bottom edge as a floating white card, per design. */
+[id$="__trust-row"] .multicolumn {
+  margin-top: -6rem;
+  position: relative;
+  z-index: 2;
+  background: rgb(var(--color-background));
+  border-radius: 1.6rem;
+  box-shadow: 0 4px 24px rgba(38, 35, 29, 0.06);
+  padding-top: 3.2rem;
+  padding-bottom: 3.2rem;
+}
+
+@media screen and (max-width: 749px) {
+  [id$="__trust-row"] .multicolumn {
+    margin-top: -3rem;
+  }
+}
+
+/* "Petal Arc" — thin gold outline arc, decorative accent only. */
+.eshvaram-petal-arc {
+  position: absolute;
+  border: 1px solid rgba(var(--eshvaram-gold), 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}

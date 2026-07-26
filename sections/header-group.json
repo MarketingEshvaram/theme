@@ -3,29 +3,25 @@
   "type": "header",
   "sections": {
     "announcement-bar": {
-      "type": "announcement-bar",
+      "type": "announcement-marquee",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "show_line_separator": true,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": false
+        "speed": 30
       },
       "blocks": {
-        "announcement-bar-0": {
-          "type": "announcement",
-          "settings": {
-            "text": "Welcome to our store",
-            "text_alignment": "center",
-            "color_scheme": "scheme-1",
-            "link": ""
-          }
-        }
+        "announcement-bar-0": { "type": "announcement", "settings": { "text": "Authentic & certified", "link": "" } },
+        "announcement-bar-1": { "type": "announcement", "settings": { "text": "Shastra-backed guidance", "link": "" } },
+        "announcement-bar-2": { "type": "announcement", "settings": { "text": "Energized with mantra", "link": "" } },
+        "announcement-bar-3": { "type": "announcement", "settings": { "text": "10% for Gau Seva", "link": "" } },
+        "announcement-bar-4": { "type": "announcement", "settings": { "text": "Worldwide delivery", "link": "" } }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement-bar-0",
+        "announcement-bar-1",
+        "announcement-bar-2",
+        "announcement-bar-3",
+        "announcement-bar-4"
       ]
     },
     "header": {
@@ -38,13 +34,13 @@
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
         "enable_customer_avatar": true,
         "mobile_logo_position": "center",
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     }
   },

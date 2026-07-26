@@ -1,0 +1,291 @@
+{%- style -%}
+  .eshvaram-hero-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background: rgb(var(--eshvaram-cream));
+  }
+  .eshvaram-hero-{{ section.id }} .hero-wrap {
+    max-width: 128rem;
+    margin: 0 auto;
+    padding: 0 4rem;
+    box-sizing: border-box;
+    position: relative;
+  }
+  .eshvaram-hero-{{ section.id }} .herocopy {
+    position: relative;
+    z-index: 2;
+    max-width: 52rem;
+    padding: 7.6rem 0 8.8rem;
+  }
+  .eshvaram-hero-{{ section.id }} .hh1 {
+    font: 500 5.4rem/1.12 var(--font-heading-family);
+    letter-spacing: -0.005em;
+    color: rgb(var(--eshvaram-navy));
+    margin: 0 0 2rem;
+  }
+  .eshvaram-hero-{{ section.id }} .hlead {
+    font: 400 1.8rem/1.65 var(--font-editorial-family);
+    color: rgb(var(--eshvaram-slate));
+    max-width: 52rem;
+    margin: 0 0 3rem;
+  }
+  .eshvaram-hero-{{ section.id }} .hcta {
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 3.4rem;
+  }
+  .eshvaram-hero-{{ section.id }} .hbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 5rem;
+    padding: 0 2.8rem;
+    border-radius: 999px;
+    font: 600 1.5rem/1 var(--font-body-family);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+  }
+  .eshvaram-hero-{{ section.id }} .hbtn:hover {
+    opacity: 0.85;
+  }
+  .eshvaram-hero-{{ section.id }} .hbtn--primary {
+    background: rgb(var(--eshvaram-gold));
+    color: rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-hero-{{ section.id }} .hbtn--secondary {
+    background: transparent;
+    color: rgb(var(--eshvaram-navy));
+    border: 1px solid rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-hero-{{ section.id }} .htrust {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    flex-wrap: wrap;
+  }
+  .eshvaram-hero-{{ section.id }} .tb {
+    border-left: 2px solid rgb(var(--eshvaram-gold));
+    padding-left: 1.2rem;
+    font: 400 1.25rem/1.5 var(--font-body-family);
+    color: rgb(var(--eshvaram-slate));
+  }
+  .eshvaram-hero-{{ section.id }} .tbn {
+    font: 600 1.5rem/1.3 var(--font-body-family);
+    color: rgb(var(--eshvaram-navy));
+  }
+  .eshvaram-hero-{{ section.id }} .stars {
+    color: rgb(var(--eshvaram-gold));
+    letter-spacing: 2px;
+    font-size: 1.4rem;
+  }
+  .eshvaram-hero-{{ section.id }} .rnum {
+    font: 500 1.3rem var(--font-body-family);
+    color: rgb(var(--eshvaram-slate));
+    margin-left: 0.6rem;
+  }
+  .eshvaram-hero-{{ section.id }} .heroimg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 20%, #000 40%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 20%, #000 40%);
+  }
+  .eshvaram-hero-{{ section.id }} .heroimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .eshvaram-hero-{{ section.id }} .playchip {
+    position: absolute;
+    right: 1.8rem;
+    bottom: 1.8rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(5, 28, 54, 0.8);
+    color: rgb(var(--eshvaram-cream));
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.8rem 0.7rem 0.7rem;
+    font: 500 1.3rem var(--font-body-family);
+    cursor: pointer;
+  }
+  .eshvaram-hero-{{ section.id }} .playc {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: rgb(var(--eshvaram-gold));
+    color: rgb(var(--eshvaram-navy));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  @media screen and (max-width: 989px) {
+    .eshvaram-hero-{{ section.id }} .hero-wrap {
+      padding: 0 2rem;
+    }
+    .eshvaram-hero-{{ section.id }} .herocopy {
+      max-width: none;
+      padding: 4rem 0 34rem;
+    }
+    .eshvaram-hero-{{ section.id }} .hh1 {
+      font-size: 3.6rem;
+    }
+    .eshvaram-hero-{{ section.id }} .heroimg {
+      width: 100%;
+      left: 0;
+      top: auto;
+      bottom: 0;
+      height: 30rem;
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.5) 12%, #000 30%);
+      mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.5) 12%, #000 30%);
+    }
+  }
+{%- endstyle -%}
+
+<div class="eshvaram-hero-{{ section.id }}">
+  <div class="hero-wrap">
+    <div class="herocopy">
+      <h1 class="hh1">{{ section.settings.heading }}</h1>
+      <div class="hlead">{{ section.settings.subheading }}</div>
+
+      <div class="hcta">
+        {%- if section.settings.button_label_1 != blank -%}
+          <a href="{{ section.settings.button_link_1 | default: '#' }}" class="hbtn hbtn--primary">{{ section.settings.button_label_1 }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a href="{{ section.settings.button_link_2 | default: '#' }}" class="hbtn hbtn--secondary">{{ section.settings.button_label_2 }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_trust -%}
+        <div class="htrust">
+          <div class="tb">{{ section.settings.trust_label }}<br><span class="tbn">{{ section.settings.trust_sublabel }}</span></div>
+          <div>
+            <span class="stars" aria-hidden="true">★★★★★</span><span class="rnum">{{ section.settings.trust_rating }}</span>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="heroimg">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 1400
+        | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 62vw, 100vw'
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'eshvaram-hero-fallback.png' | asset_url }}"
+        alt="Rudraksha bead"
+        loading="eager"
+        fetchpriority="high"
+        width="1400"
+        height="933"
+      >
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.video_label != blank -%}
+    <a href="{{ section.settings.video_link | default: '#' }}" class="playchip">
+      <span class="playc" aria-hidden="true">{{- 'icon-play.svg' | inline_asset_content -}}</span>
+      {{ section.settings.video_label }}
+    </a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Eshvaram hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Authentic sacred tools for a meaningful spiritual journey"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Discover certified Rudrakshas, Japa Malas, Kavach, and spiritual bracelets — carefully sourced, verified for authenticity, and supported with guidance to help you choose with confidence.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "Primary button label",
+      "default": "Shop authentic Rudrakshas"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Secondary button label",
+      "default": "Learn how to choose"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "Show trust row",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_label",
+      "label": "Trust label",
+      "default": "Trusted by"
+    },
+    {
+      "type": "text",
+      "id": "trust_sublabel",
+      "label": "Trust sublabel",
+      "default": "25,000+ seekers"
+    },
+    {
+      "type": "text",
+      "id": "trust_rating",
+      "label": "Rating text",
+      "default": "4.9/5"
+    },
+    {
+      "type": "text",
+      "id": "video_label",
+      "label": "Video link label",
+      "default": "Our story · Play video"
+    },
+    {
+      "type": "url",
+      "id": "video_link",
+      "label": "Video link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eshvaram hero"
+    }
+  ]
+}
+{% endschema %}

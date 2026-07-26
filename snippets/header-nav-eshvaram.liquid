@@ -1,0 +1,57 @@
+{% comment %}
+  Eshvaram nav — exact match to design's hover-popout dropdown (no click/details).
+  Usage: {% render 'header-nav-eshvaram' %}
+
+  Uses the real 'main-menu' navigation (Admin > Online Store > Navigation) when it
+  has submenus configured. Until then, falls back to the design's exact reference
+  menu structure so the header renders complete. Fallback links go to /search so
+  they always resolve to real products even before matching collections exist.
+  ponytail: fallback is static content, swap to real linklist once Admin nav is built.
+{% endcomment %}
+
+{%- assign real_menu = section.settings.menu.links -%}
+{%- assign has_real_submenus = false -%}
+{%- for link in real_menu -%}
+  {%- if link.links != blank -%}
+    {%- assign has_real_submenus = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<nav class="nlinks">
+  {%- if has_real_submenus -%}
+    {%- for link in real_menu -%}
+      {%- if link.links != blank -%}
+        <div class="navitem">
+          <a href="{{ link.url }}" class="nl">
+            {{ link.title | escape }}
+            <svg class="navchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="navdrop">
+            {%- for childlink in link.links -%}
+              <a href="{{ childlink.url }}" class="navchild"{% if childlink.current %} aria-current="page"{% endif %}>{{ childlink.title | escape }}</a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- else -%}
+        <a href="{{ link.url }}" class="nl"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign nav_labels = 'Rudrakshas,Japa Malas,Bracelets,Kavach,Learn,About' | split: ',' -%}
+    {%- assign nav_children = 'Shop all Rudrakshas|By Mukhi (1–14)|Nepali vs Java|Certified Rudraksha~Rudraksha Malas|Tulsi Malas|Sandalwood Malas|Silver Bead Malas~Rudraksha Bracelets|Gemstone Bracelets|Tiger Eye Bracelets|Combination Bracelets~Rudraksha Kavach|Silver Kavach|Copper Kavach|Deity Kavach~How to Choose|Mukhi Guide|Benefits & Significance|Care Instructions~Our Story|Sourcing & Certification|Gau Seva Initiative|Contact Us' | split: '~' -%}
+    {%- for label in nav_labels -%}
+      {%- assign children = nav_children[forloop.index0] | split: '|' -%}
+      <div class="navitem">
+        <a href="{{ routes.search_url }}?q={{ label | url_encode }}&type=product" class="nl">
+          {{ label }}
+          <svg class="navchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <div class="navdrop">
+          {%- for child in children -%}
+            <a href="{{ routes.search_url }}?q={{ child | url_encode }}&type=product" class="navchild">{{ child }}</a>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+</nav>

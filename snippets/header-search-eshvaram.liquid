@@ -1,0 +1,40 @@
+{% comment %}
+  Eshvaram search — compact popover matching design (.searchdrop), not Dawn's full-screen modal.
+  Usage: {% render 'header-search-eshvaram' %}
+{% endcomment %}
+
+<eshvaram-search class="hicitem">
+  <button type="button" class="header__icon ibtn" aria-label="Search" aria-haspopup="true">
+    {{- 'icon-search.svg' | inline_asset_content -}}
+  </button>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="searchdrop" hidden>
+    {{- 'icon-search.svg' | inline_asset_content -}}
+    <input
+      class="searchinput"
+      type="search"
+      name="q"
+      placeholder="Search sacred instruments…"
+      autocomplete="off"
+    >
+    <input type="hidden" name="type" value="product">
+  </form>
+</eshvaram-search>
+
+<script>
+  customElements.define('eshvaram-search', class extends HTMLElement {
+    connectedCallback() {
+      this.button = this.querySelector('button');
+      this.drop = this.querySelector('form');
+      this.input = this.querySelector('input[type="search"]');
+      this.button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.drop.hidden = !this.drop.hidden;
+        if (!this.drop.hidden) this.input.focus();
+      });
+      document.addEventListener('click', () => {
+        this.drop.hidden = true;
+      });
+      this.drop.addEventListener('click', (e) => e.stopPropagation());
+    }
+  });
+</script>

@@ -1,0 +1,118 @@
+{%- style -%}
+  .eshvaram-why-{{ section.id }} {
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+  }
+  .eshvaram-why-{{ section.id }} .why-wrap {
+    max-width: 128rem;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .eshvaram-why-{{ section.id }} .whyinner {
+    background: linear-gradient(135deg, rgb(var(--eshvaram-navy)) 0%, #7a5e1b 100%);
+    border-radius: 2rem;
+    padding: 4rem 4.8rem;
+    max-width: 90rem;
+    margin: 0 auto;
+  }
+  .eshvaram-why-{{ section.id }} .sech {
+    font: 500 2.8rem/1.2 var(--font-heading-family);
+    letter-spacing: -0.005em;
+    color: rgb(var(--eshvaram-cream));
+    text-align: center;
+    margin: 0 0 2.8rem;
+  }
+  .eshvaram-why-{{ section.id }} .wgrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.4rem;
+    text-align: center;
+  }
+  .eshvaram-why-{{ section.id }} .wico {
+    width: 4.8rem;
+    height: 4.8rem;
+    margin: 0 auto 1.2rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(var(--eshvaram-gold));
+  }
+  .eshvaram-why-{{ section.id }} .wico svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .eshvaram-why-{{ section.id }} .wname {
+    font: 600 1.5rem/1.3 var(--font-body-family);
+    color: rgb(var(--eshvaram-cream));
+    margin: 0 0 0.6rem;
+  }
+  .eshvaram-why-{{ section.id }} .wdesc {
+    font: 400 1.25rem/1.45 var(--font-body-family);
+    color: rgba(245, 240, 230, 0.78);
+    margin: 0;
+  }
+  @media screen and (max-width: 989px) {
+    .eshvaram-why-{{ section.id }} .why-wrap {
+      padding: 0 2rem;
+    }
+    .eshvaram-why-{{ section.id }} .whyinner {
+      padding: 3.2rem 2.4rem;
+    }
+    .eshvaram-why-{{ section.id }} .wgrid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.2rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="eshvaram-why-{{ section.id }}">
+  <div class="why-wrap">
+    <div class="whyinner">
+      {%- if section.settings.title != blank -%}<h2 class="sech">{{ section.settings.title }}</h2>{%- endif -%}
+      <div class="wgrid">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            <div class="wico">{{ block.settings.icon }}</div>
+            <h3 class="wname">{{ block.settings.title }}</h3>
+            <p class="wdesc">{{ block.settings.text }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Eshvaram why choose",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Why choose Eshvaram?" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Top padding", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Bottom padding", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "html", "id": "icon", "label": "Icon SVG" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eshvaram why choose",
+      "blocks": [
+        { "type": "item", "settings": { "title": "Authenticity", "text": "Every product is verified, certified & honestly represented." } },
+        { "type": "item", "settings": { "title": "Knowledge", "text": "Educational resources to help you choose wisely." } },
+        { "type": "item", "settings": { "title": "Integrity", "text": "No exaggerated claims. Just truth, transparency & dharma." } },
+        { "type": "item", "settings": { "title": "Reverence", "text": "Every order is handled with respect for its spiritual significance." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
