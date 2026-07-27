@@ -1,20 +1,54 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
     "announcement-bar": {
       "type": "announcement-marquee",
-      "settings": {
-        "color_scheme": "scheme-4",
-        "show_line_separator": true,
-        "speed": 30
-      },
       "blocks": {
-        "announcement-bar-0": { "type": "announcement", "settings": { "text": "Authentic & certified", "link": "" } },
-        "announcement-bar-1": { "type": "announcement", "settings": { "text": "Shastra-backed guidance", "link": "" } },
-        "announcement-bar-2": { "type": "announcement", "settings": { "text": "Energized with mantra", "link": "" } },
-        "announcement-bar-3": { "type": "announcement", "settings": { "text": "10% for Gau Seva", "link": "" } },
-        "announcement-bar-4": { "type": "announcement", "settings": { "text": "Worldwide delivery", "link": "" } }
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Authentic & certified",
+            "link": ""
+          }
+        },
+        "announcement-bar-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Shastra-backed guidance",
+            "link": ""
+          }
+        },
+        "announcement-bar-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Energized with mantra",
+            "link": ""
+          }
+        },
+        "announcement-bar-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "10% for Gau Seva",
+            "link": ""
+          }
+        },
+        "announcement-bar-4": {
+          "type": "announcement",
+          "settings": {
+            "text": "Worldwide delivery",
+            "link": ""
+          }
+        }
       },
       "block_order": [
         "announcement-bar-0",
@@ -22,22 +56,27 @@
         "announcement-bar-2",
         "announcement-bar-3",
         "announcement-bar-4"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "speed": 30,
+        "show_line_separator": true
+      }
     },
     "header": {
       "type": "header",
       "settings": {
-        "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1",
         "logo_position": "middle-left",
-        "menu": "main-menu",
+        "mobile_logo_position": "center",
+        "menu": "navigation",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
         "enable_country_selector": false,
         "enable_language_selector": false,
         "enable_customer_avatar": true,
-        "mobile_logo_position": "center",
         "margin_bottom": 0,
         "padding_top": 24,
         "padding_bottom": 24
